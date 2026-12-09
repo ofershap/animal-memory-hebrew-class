@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#70d9ed">
+<meta name="description" content="משחק זיכרון צבעוני לשני שחקנים. התאימו חיות למילים בעברית עם ניקוד!">
+<title>זיכרון של חיות 🐄</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🐄%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<main id="animal-memory" class="game">
+  <header class="masthead">
+    <span class="title-fruit" aria-hidden="true">🐶</span>
+    <div><p class="eyebrow">מגלים · קוראים · זוכרים</p><h1>זיכרון של חיות</h1></div>
+    <span class="title-fruit orange" aria-hidden="true">🐱</span>
+  </header>
+  <section class="arcade" aria-label="משחק זיכרון לשני שחקנים">
+    <div class="players" aria-label="שחקנים וניקוד">
+      <div class="player player-one is-active" data-player-panel="0">
+        <span class="avatar" aria-hidden="true">🐶</span>
+        <div class="player-name"><label for="name-one">שחקן 1 <span aria-hidden="true">✎</span></label><input id="name-one" data-name="0" placeholder="השם שלכם" maxlength="24" autocomplete="off" spellcheck="false"></div>
+        <div class="player-score"><strong data-points="0">0</strong><span>זוגות</span></div>
+      </div>
+      <span class="versus" aria-hidden="true">&</span>
+      <div class="player player-two" data-player-panel="1">
+        <span class="avatar" aria-hidden="true">🐱</span>
+        <div class="player-name"><label for="name-two">שחקן 2 <span aria-hidden="true">✎</span></label><input id="name-two" data-name="1" placeholder="השם שלכם" maxlength="24" autocomplete="off" spellcheck="false"></div>
+        <div class="player-score"><strong data-points="1">0</strong><span>זוגות</span></div>
+      </div>
+    </div>
+    <div class="game-toolbar">
+      <div class="turn-banner" data-turn-wrap><span aria-hidden="true" data-turn-icon>🐶</span><strong data-turn role="status" aria-live="polite">תור שחקן 1</strong></div>
+      <button class="restart" type="button" data-restart><span aria-hidden="true">↻</span> משחק חדש</button>
+    </div>
+    <div class="board-wrap"><div data-board class="board" aria-label="קלפי המשחק, התאימו תמונה למילה"></div></div>
+    <div class="game-footer">
+      <div class="progress-group"><span class="progress-label">הזוגות שמצאנו</span><div data-progress class="pair-progress" role="progressbar" aria-label="זוגות שנמצאו" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></div><strong data-pairs>0 / 8</strong></div>
+      <span class="moves">מהלכים <strong data-moves>0</strong></span>
+    </div>
+  </section>
+  <div class="message-area"><p data-message role="status" aria-live="polite"></p><div class="reading-track" data-reading hidden aria-hidden="true"><span></span></div></div>
+  <p class="how-to">תמונה + מילה = זוג <span aria-hidden="true">✦</span> מצאתם זוג? יש לכם עוד תור!</p>
+</main>
+</body>
+</html>
